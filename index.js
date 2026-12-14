@@ -8,8 +8,11 @@ async function start() {
   const sock = makeWASocket({
     auth: state,
     logger: pino({ level: 'silent' }),
-    printQRInTerminal: true
-  });
+    printQRInTerminal: false
+  });if (!sock.authState.creds.registered) {
+  const code = await sock.requestPairingCode("94773394720");
+  console.log("PAIRING CODE: " + code);
+  }
   sock.ev.on('creds.update', saveCreds);
   sock.ev.on('connection.update', (u) => {
     const { connection, lastDisconnect, qr } = u;
